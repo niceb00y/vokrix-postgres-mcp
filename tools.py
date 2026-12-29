@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import json
 import os
+from datetime import date, datetime
+from decimal import Decimal
 
 import psycopg2
 import psycopg2.extras
@@ -13,8 +15,18 @@ STATEMENT_TIMEOUT_MS = int(os.environ.get("POSTGRES_MCP_TIMEOUT_MS", "30000"))
 OBJECT_TYPES = ("table", "view", "column", "function", "procedure", "index", "schema")
 
 
+def _default(o):
+    if isinstance(o, Decimal):
+        return float(o)
+    if isinstance(o, (datetime, date)):
+        return o.isoformat()
+    if isinstance(o, (bytes, bytearray, memoryview)):
+        return bytes(o).decode("utf-8", "replace")
+    return str(o)
+
+
 def _ok(payload):
-    text = payload if isinstance(payload, str) else json.dumps(payload, default=str, indent=1)
+    text = payload if isinstance(payload, str) else json.dumps(payload, default=_default, indent=1)
     return {"content": [{"type": "text", "text": text}]}
 
 
