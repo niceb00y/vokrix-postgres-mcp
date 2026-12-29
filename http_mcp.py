@@ -79,8 +79,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = urlparse(self.path).path
-        if path == "/health":
-            self._send(200, {"ok": True, "db": db_ok(), "tools": len(ptools.tool_names())})
+        if path in ("/", "/health"):
+            self._send(200, {"ok": True, "server": SERVER_NAME,
+                             "tools": list(ptools.tool_names()), "db": db_ok()})
             return
         self._send(404, {"error": "not found"})
 
