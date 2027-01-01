@@ -13,6 +13,6 @@ ENV PGDATA=/data/pgdata POSTGRES_DB=vokrix POSTGRES_USER=postgres \
 
 RUN mkdir -p /data && chown postgres:postgres /data
 VOLUME /data
-EXPOSE 7342
+EXPOSE 7342 5432
 
 ENTRYPOINT ["/app/entrypoint.sh"]

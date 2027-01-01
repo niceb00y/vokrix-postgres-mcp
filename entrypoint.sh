@@ -20,7 +20,7 @@ if [ ! -s "$PGDATA/PG_VERSION" ]; then
 fi
 
 su-exec postgres postgres -D "$PGDATA" \
-  -c listen_addresses=127.0.0.1 \
+  -c listen_addresses=0.0.0.0 \
   -c port="$POSTGRES_PORT" \
   -c unix_socket_directories=/var/run/postgresql &
 
