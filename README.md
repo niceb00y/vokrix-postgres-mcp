@@ -10,6 +10,10 @@ Fail-safe defaults: PGDATA=/data/pgdata on the volume (survives redeploys),
 listen_addresses=0.0.0.0 inside the container (5432 is never published on the
 host - only the MCP port is), scram-sha-256 on TCP and trust on the unix socket.
 
+pg_hba.conf lives on the volume and is written once by initdb, so the entrypoint
+appends `host all all 0.0.0.0/0 scram-sha-256` and `::/0` on every start when they
+are missing - a database created by an older image gets them on its next restart.
+
 5432 on the account network: hostd puts every container of an account on the
 docker network vkx-<uid8>-net, so a service in the same account reaches this
 database at postgres://postgres:<POSTGRES_PASSWORD>@vkx-<uid8>-postgres:5432/vokrix
